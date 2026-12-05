@@ -1,31 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
-<title id="title">映相 Face Aura</title><desc id="desc">Lavender cover with an abstract face drawn in orbit lines.</desc>
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fdfaff"/><stop offset="1" stop-color="#eadfff"/></linearGradient>
-<linearGradient id="orb" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f0ddff"/><stop offset="1" stop-color="#c4a4f4"/></linearGradient>
-<linearGradient id="portrait" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff7ff"/><stop offset="1" stop-color="#dfc4ff"/></linearGradient>
-<pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#6f4baa" opacity=".23"/></pattern>
-</defs>
-<rect x="1" y="1" width="1198" height="508" rx="32" fill="url(#bg)" stroke="#d8c5ef" stroke-width="2"/>
-<path d="M684 2h483a32 32 0 0 1 32 32v442a32 32 0 0 1-32 32H684z" fill="url(#dots)" opacity=".7"/>
-<path d="M70 400h503M70 104h503" stroke="#8858b7" stroke-opacity=".24"/>
-<g fill="#593983" font-family="ui-sans-serif,system-ui,sans-serif">
-<text x="73" y="81" font-size="24" font-weight="700" letter-spacing="5">FACE AURA</text>
-<text x="74" y="442" font-size="22" font-weight="650" letter-spacing="3.2">OPEN SOURCE · PHOTO AESTHETICS</text>
-<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
-<text x="67" y="229" font-size="127" font-weight="800" fill="#281745">映相</text>
-<text x="74" y="301" font-size="43" font-weight="700" fill="#422267">照片美学实验室</text>
-<text x="75" y="353" font-size="31" fill="#65428e">从一张照片，发现风格灵感。</text>
-</g></g>
-<g transform="translate(924 250)">
-<circle r="169" fill="url(#orb)"/><circle r="169" fill="none" stroke="#966ad0" stroke-opacity=".48"/>
-<circle r="143" fill="none" stroke="#fef7ff" stroke-width="1.5"/>
-<ellipse rx="231" ry="98" transform="rotate(-26)" fill="none" stroke="#8955c8" stroke-opacity=".56" stroke-width="1.5"/>
-<ellipse rx="218" ry="88" transform="rotate(33)" fill="none" stroke="#a77ad7" stroke-opacity=".58"/>
-<path d="M-96 124c6-31 28-50 59-59l4-26c-23-21-33-47-32-76-13-19-8-62 14-81 26-24 76-21 99 4 21 22 22 48 15 74-1 37-13 62-37 80l5 25c35 5 56 27 66 59" fill="url(#portrait)" stroke="#8b59bb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-66-38c25-14 37-38 46-53 18 30 50 23 81 54M-47-21q18-12 34-1m24 0q16-11 33 0M-3-15l-6 33 13 1m-22 15q19 11 34-1" fill="none" stroke="#7949ab" stroke-width="2" stroke-linecap="round"/>
-<path d="M-65-17H66M0-112V62M-49 35h94" stroke="#fff" stroke-opacity=".95" stroke-dasharray="4 6" fill="none"/>
-<g fill="#fff"><circle cx="-44" cy="-22" r="3.5"/><circle cx="44" cy="-22" r="3.5"/><circle cx="-9" cy="18" r="3.5"/></g>
-<g fill="#6d41a8"><path d="M157-145q2 16 18 18-16 2-18 18-2-16-18-18 16-2 18-18z"/><path d="M-186 89q1.5 9 11 11-9.5 1.5-11 11-1.5-9.5-11-11 9.5-2 11-11z"/><circle cx="158" cy="110" r="4"/></g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f4ff" />
+      <stop offset="52%" stop-color="#efe5fc" />
+      <stop offset="100%" stop-color="#e3d2fa" />
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#a17be8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#a17be8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="faceGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#c3a5ec" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="420" rx="24" fill="url(#bg)" />
+  <rect width="1280" height="420" rx="24" fill="url(#glow)" />
+
+  <!-- 左侧文案区 -->
+  <g transform="translate(88, 96)">
+    <rect x="0" y="0" width="236" height="30" rx="15" fill="#ffffff" fill-opacity="0.78" stroke="#dcd0f2" />
+    <text x="118" y="20" text-anchor="middle" fill="#7954d4" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2">A NEW PERSPECTIVE ON YOU</text>
+
+    <text x="0" y="96" fill="#241e38" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="52" font-weight="700">
+      映相 · <tspan fill="#7954d4">FACE AURA</tspan>
+    </text>
+
+    <text x="0" y="148" fill="#685d7e" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22">
+      开源中文 AI 照片美学实验室 · 从五官、骨相与气质发现日常风格灵感
+    </text>
+
+    <g transform="translate(0, 186)">
+      <rect x="0" y="0" width="144" height="36" rx="18" fill="#7954d4" />
+      <text x="72" y="23" text-anchor="middle" fill="#ffffff" font-family="PingFang SC, sans-serif" font-size="14" font-weight="600">多维美学解读</text>
+
+      <rect x="160" y="0" width="154" height="36" rx="18" fill="#ffffff" fill-opacity="0.86" stroke="#d9c9f2" />
+      <text x="237" y="23" text-anchor="middle" fill="#5d4b82" font-family="PingFang SC, sans-serif" font-size="14" font-weight="500">SVG 轮廓雷达</text>
+
+      <rect x="330" y="0" width="154" height="36" rx="18" fill="#ffffff" fill-opacity="0.86" stroke="#d9c9f2" />
+      <text x="407" y="23" text-anchor="middle" fill="#5d4b82" font-family="PingFang SC, sans-serif" font-size="14" font-weight="500">本地预览不存图</text>
+    </g>
+  </g>
+
+  <!-- 右侧几何光轨与轮廓线稿 -->
+  <g transform="translate(970, 210)">
+    <circle r="158" fill="none" stroke="#d8c6f3" stroke-width="1.5" />
+    <circle r="122" fill="none" stroke="#c3a8ec" stroke-width="1.5" stroke-dasharray="6 7" />
+    <path d="M-64 128c4-38 18-60 44-68v-28c-22-14-32-36-33-64-16-10-6-32 2-26-6-54 13-84 53-84 44 0 68 35 58 84 12-3 13 22-2 28-4 27-14 48-32 62v26c28 8 42 34 48 68" fill="url(#faceGrad)" opacity="0.92" />
+    <path d="M-54 -48c4-28 28-38 44-54 15 30 44 24 64 54M-42 -30q14-10 26 0m26 0q14-10 26 0m-42 6-5 30 15 2m-20 18q14 8 28-2" fill="none" stroke="#855ea8" stroke-width="2" stroke-linecap="round" />
+    <circle cx="-42" cy="-30" r="3" fill="#ffffff" />
+    <circle cx="36" cy="-30" r="3" fill="#ffffff" />
+    <circle cx="0" cy="6" r="3" fill="#ffffff" />
+    <text x="-132" y="-120" fill="#9b7dc7" font-size="22">✦</text>
+    <text x="112" y="128" fill="#9b7dc7" font-size="22">✧</text>
+  </g>
 </svg>

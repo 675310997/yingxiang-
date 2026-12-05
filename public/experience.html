@@ -7,7 +7,7 @@
   <title>映相 FACE AURA · AI 照片美学实验室</title>
   <meta name="description" content="探索五官、骨相、皮相与个人风格灵感。从一张照片开始，看见更多属于自己的美学可能。" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=byok-1" />
 </head>
 <body>
   <!-- 顶部吸顶毛玻璃导航栏 -->
@@ -47,6 +47,25 @@
   </header>
 
   <main>
+    <section id="api-key" class="key-panel" aria-labelledby="key-heading">
+      <div>
+        <p class="eyebrow">准备 · 连接 DeepSeek</p>
+        <h2 id="key-heading">输入你自己的 API Key</h2>
+        <p id="key-help">浏览示例无需密钥。开始分析时，映相会将当前密钥和照片转发给 DeepSeek，调用计入你的账户。本站不保存密钥，刷新页面后需要重新输入。</p>
+      </div>
+      <div class="key-controls">
+        <label for="deepseekKey">DeepSeek API Key</label>
+        <div class="key-row">
+          <input id="deepseekKey" type="password" inputmode="text" placeholder="sk-…" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="key-help key-status">
+          <button id="clearKey" class="quiet-button" type="button">清除</button>
+        </div>
+        <div class="key-footer">
+          <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">在 DeepSeek 获取密钥</a>
+          <p id="key-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero 首屏展示区 -->
     <section class="hero">
       <div class="hero-copy">
@@ -135,7 +154,7 @@
 
       <label class="consent">
         <input type="checkbox" id="consent" />
-        <span>我有权使用此照片，同意发送给 DeepSeek 进行分析。网站不保存照片或报告。</span>
+        <span>我有权使用此照片，同意经映相把照片和本次密钥提供给 DeepSeek 进行分析。网站不保存照片或报告。</span>
       </label>
 
       <!-- 分析分步进度条（默认隐藏） -->
@@ -279,6 +298,6 @@
     <small>DeepSeek 图片分析 · 不保存照片 · 主观美学参考</small>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=byok-1"></script>
 </body>
 </html>

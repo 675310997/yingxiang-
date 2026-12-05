@@ -755,8 +755,36 @@ cancelAnalyzeBtn.addEventListener('click', () => {
   }
 });
 
+
+const deepseekKeyInput = document.querySelector('#deepseekKey');
+const deepseekKeyStatus = document.querySelector('#key-status');
+const clearDeepseekKey = document.querySelector('#clearKey');
+const deepseekKeyPattern = /^sk-[A-Za-z0-9_-]{9,197}$/;
+function clearKey() {
+  deepseekKeyInput.value = '';
+  deepseekKeyStatus.textContent = '';
+  deepseekKeyInput.removeAttribute('aria-invalid');
+}
+clearDeepseekKey.addEventListener('click', () => {
+  clearKey();
+  deepseekKeyStatus.textContent = '已清除密钥。';
+  deepseekKeyInput.focus();
+});
+deepseekKeyInput.addEventListener('input', () => {
+  deepseekKeyStatus.textContent = '';
+  deepseekKeyInput.removeAttribute('aria-invalid');
+});
+window.addEventListener('pagehide', clearKey);
 buttonEl.addEventListener('click', async () => {
   if (busy) return;
+  const key = deepseekKeyInput.value.trim();
+  if (!deepseekKeyPattern.test(key)) {
+    deepseekKeyStatus.textContent = '请输入以 sk- 开头的 DeepSeek API Key。';
+    deepseekKeyInput.setAttribute('aria-invalid', 'true');
+    deepseekKeyInput.focus();
+    return;
+  }
+
   if (!encodedImage) {
     message('请先选择一张清晰的单人照片。', true);
     return;
@@ -771,6 +799,7 @@ buttonEl.addEventListener('click', async () => {
   buttonEl.disabled = true;
   photoInput.disabled = true;
   consentEl.disabled = true;
+  deepseekKeyInput.disabled = clearDeepseekKey.disabled = true;
   buttonEl.textContent = '正在分析，请稍候…';
   resetReport();
   startProgressTicker();
@@ -782,7 +811,7 @@ buttonEl.addEventListener('click', async () => {
   try {
     const res = await fetch('/api/analyze', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({ image: encodedImage, consent: true }),
       signal: activeController.signal,
     });
@@ -809,6 +838,7 @@ buttonEl.addEventListener('click', async () => {
     buttonEl.disabled = false;
     photoInput.disabled = false;
     consentEl.disabled = false;
+    deepseekKeyInput.disabled = clearDeepseekKey.disabled = false;
     buttonEl.textContent = '重新分析照片 ↗';
   }
 });

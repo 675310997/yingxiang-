@@ -15,7 +15,7 @@
 <p align="center">
   <strong><a href="https://chenqiuyugerenwangzhan.asia">打开线上演示 ↗</a></strong> ·
   <a href="https://675310997.github.io/">作品集总门面</a> ·
-  <a href="#本地运行">本地运行</a> ·
+  <a href="#-本地运行">本地运行</a> ·
   <a href="./LICENSE">MIT 许可证</a>
 </p>
 
@@ -36,6 +36,12 @@
 | **本地预览与长图导出** | 支持手机和电脑。选图仅在本地压缩预览，分析过程提供分步进度与取消；支持 **一键导出高清报告长图 (PNG)** 与打印保存。 |
 
 > 分数是 AI 对这张照片的主观参考，不是科学颜值测量，也不定义一个人的价值。
+
+## 使用自己的 DeepSeek API Key
+
+1. 打开体验页，在顶部填写自己的 DeepSeek API Key（以 `sk-` 开头）。查看示例不需要密钥。
+2. 选择照片，勾选授权，再开始 AI 分析。本站仅在当次请求中将密钥与照片转发给 DeepSeek；API 费用由该密钥所属账户承担，不会使用站长的密钥。
+3. 可随时点击「清除」。本站代码不会把密钥写入浏览器持久存储、数据库或日志。请不要把密钥贴到 GitHub 或聊天群。
 
 ## 🔒 照片如何处理
 
@@ -66,10 +72,10 @@ node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1
 npm run dev
 ```
 
-在本地 Cloudflare 开发环境的 `.dev.vars` 中配置 `DEEPSEEK_API_KEY`。该文件已加入 Git 忽略，不要提交、公开或放入 `public/`。参考 `.env.example` 查看变量名。开发页面使用终端显示的本地地址。
+打开本地体验页后，可在顶部填写自己的 DeepSeek API Key。服务端无需配置 DeepSeek 分析密钥。
 
 ```sh
-node --test tests/analyze.test.mjs
+node --test tests/*.test.mjs
 ```
 
 ## ☁️ 部署
@@ -78,7 +84,7 @@ node --test tests/analyze.test.mjs
 
 1. 创建自己的 Sites 项目，配置自己的 `project_id`；公开源码包不包含原站项目身份。
 2. 保留 `.openai/hosting.json` 中的 D1 绑定 `DB`，由 Sites 创建资源。
-3. 在 Sites 运行时秘密配置中设置 `DEEPSEEK_API_KEY`，不要写入代码或浏览器。
+3. 不需要设置站长的 DeepSeek API Key。访客在体验页顶部输入自己的密钥。
 4. 构建、保存并部署，发布流程会执行 D1 迁移。
 5. 在你自己的部署中检查同源校验，并按预算调整每日调用次数。
 
@@ -86,7 +92,7 @@ node --test tests/analyze.test.mjs
 
 ## 📦 源码包与运行成本
 
-开源包排除 API 密钥、运行数据、Git 历史、依赖目录和原站项目 ID。API 使用费用由部署者承担。限额按请求计数，包括失败请求；公网部署者应结合自己的需求补充访问控制和费用管理。
+开源包排除 API 密钥、运行数据、Git 历史、依赖目录和原站项目 ID。DeepSeek API 调用计入提交密钥的账户；网站托管费用另计。限额按请求计数，包括失败请求；公网部署者应结合自己的需求补充访问控制和费用管理。
 
 ## 📄 许可证
 

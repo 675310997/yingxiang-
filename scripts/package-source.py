@@ -11,11 +11,13 @@ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
  for name in paths:
   p=Path(name)
   if p.parts[0] in ('dist','node_modules','.git','.sites-runtime','.wrangler','.next'):continue
+  if name=='docs/face-aura-preview.png':continue
   if name.startswith('public/downloads/') and name!='public/downloads/LICENSE.txt':continue
   if p.name.startswith(('.env','.dev.vars')) and p.name!='.env.example':continue
   full=root/p
   if not full.is_file():continue
   data=full.read_bytes()
+  if name=='README.md':data=data.replace(b'./docs/face-aura-preview.png',b'https://raw.githubusercontent.com/675310997/yingxiang-/main/docs/face-aura-preview.png')
   if name=='.openai/hosting.json':data=(json.dumps({'d1':'DB','r2':None},indent=2)+'\n').encode()
   if re.search(rb'\bsk-[A-Za-z0-9]{20,}',data):raise RuntimeError('Possible secret in '+name)
   z.writestr('face-aura/'+name,data);count+=1

@@ -1,15 +1,34 @@
-# 映相 Face Aura
+<p align="center">
+  <a href="https://chenqiuyugerenwangzhan.asia"><img src="./docs/face-aura-cover.svg" width="100%" alt="映相 Face Aura：从一张照片，发现风格灵感。"></a>
+</p>
 
-开源的中文照片美学分析网站，MIT License。自行部署需要自己的 DeepSeek API 密钥与可用额度。AI 评分为主观照片美学参考，不是客观颜值测量。
+<h1 align="center">映相 · Face Aura</h1>
 
-## 功能
+<p align="center">开源的中文照片美学实验室。看看五官、轮廓与整体气质在照片里如何呈现，再找一点适合自己的风格灵感。</p>
 
-- 手机与电脑布局、照片本地预览、缩放后提交
-- 服务端调用 DeepSeek `deepseek-flash` 图片模型
-- 个性化观察、风格建议、打印报告、清除当前照片
-- 输入校验、无清晰人脸提示、超时与服务错误处理
-- D1 持久化请求计数：每个网络每天 5 次、全站每天 50 次（UTC 日期）
-- 照片与报告不写入本站数据库；照片会发送给 DeepSeek 处理，其处理政策由 DeepSeek 决定
+<p align="center">
+  <strong><a href="https://chenqiuyugerenwangzhan.asia">打开线上演示</a></strong> ·
+  <a href="#本地运行">本地运行</a> ·
+  <a href="./LICENSE">MIT 许可证</a>
+</p>
+
+## 可以体验什么
+
+| 体验 | 内容 |
+| :--- | :--- |
+| **美学报告** | 从五官、轮廓和整体气质等角度解读一张照片，也可以先看示例报告。 |
+| **风格灵感** | 把观察变成日常可试的建议，涵盖妆容、发型、穿搭配色与拍照技巧。 |
+| **预览与导出** | 支持手机和电脑。照片先在本地预览；报告可以打印或保存。 |
+
+> 分数是 AI 对这张照片的主观参考，不是科学颜值测量，也不定义一个人的价值。
+
+## 照片如何处理
+
+选图只会在本地预览。确认并点击分析后，照片会发送给 DeepSeek 处理；映相本身不把照片或报告写入数据库。请只使用你有权上传的照片。D1 只记录请求次数用于限流：每个网络每日 5 次，全站每日 50 次（UTC）。
+
+## 技术与部署
+
+**Vinext · Cloudflare Workers · D1 · DeepSeek**
 
 ## 源码结构
 
@@ -49,7 +68,7 @@ node --test tests/analyze.test.mjs
 
 如果直接部署到 Cloudflare，需要自行配置 Workers、静态资源、D1 绑定及数据库迁移；本项目不包含已配置好的独立 Cloudflare 账户部署脚本。
 
-## 开源包与隐私
+## 源码包与运行成本
 
 开源包排除 API 密钥、运行数据、Git 历史、依赖目录和原站项目 ID。API 使用费用由部署者承担。限额按请求计数，包括失败请求；公网部署者应结合自己的需求补充访问控制和费用管理。
 
